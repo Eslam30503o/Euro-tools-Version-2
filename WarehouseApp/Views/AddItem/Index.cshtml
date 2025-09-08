@@ -1,0 +1,68 @@
+﻿@model WarehouseApp.Models.Item
+
+@{
+    ViewData["Title"] = "Add New Item";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (TempData["Success"] != null)
+{
+<div class="alert alert-success">
+    @TempData["Success"]
+</div>
+}
+
+<form asp-action="Index" method="post">
+    <div class="form-group">
+        <label for="ItemCode">Item Code</label>
+        <input type="text" class="form-control" id="ItemCode" name="ItemCode" required />
+    </div>
+
+    <div class="form-group">
+        <label for="ItemName">Item Name</label>
+        <input type="text" class="form-control" id="ItemName" name="ItemName" required />
+    </div>
+
+    <div class="form-group">
+        <label for="Description">Description</label>
+        <textarea class="form-control" id="Description" name="Description"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="CategoryID">Category</label>
+        <select class="form-control" id="CategoryID" name="CategoryID">
+            @if (ViewBag.Categories != null)
+            {
+                foreach (var category in ViewBag.Categories)
+                {
+            <option value="@category.CategoryID">@category.CategoryName</option>
+                }
+            }
+            else
+            {
+            <option disabled selected>No categories available</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="Unit">Unit</label>
+        <input type="text" class="form-control" id="Unit" name="Unit" required />
+    </div>
+
+    <div class="form-group">
+        <label for="ReorderLevel">Reorder Level</label>
+        <input type="number" class="form-control" id="ReorderLevel" name="ReorderLevel" required />
+    </div>
+
+    <div class="form-group">
+        <label for="CurrentStock">Current Stock</label>
+        <input type="number" class="form-control" id="CurrentStock" name="CurrentStock" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Item</button>
+
+</form>
+<a asp-controller="Items" asp-action="Index" class="btn btn-secondary">عرض كل الأدوات</a>
+

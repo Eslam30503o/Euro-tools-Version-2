@@ -1,0 +1,20 @@
+@model WarehouseApp.Models.Item
+
+@{
+    ViewData["Title"] = "Tool Details";
+}
+
+<h1>Tool Details</h1>
+
+<div>
+    <h3>@Model.ItemName</h3>
+    <p><strong>Item Code:</strong> @Model.ItemCode</p>
+    <p><strong>Category:</strong> @Model.Category?.CategoryName</p>
+    <p><strong>Diameter:</strong> @Model.ToolAttribute?.Diameter</p>
+    <p><strong>Length:</strong> @Model.ToolAttribute?.Length</p>
+    <p><strong>Hardness:</strong> @Model.ToolAttribute?.Hardness</p>
+    <p><strong>Material Type:</strong> @Model.ToolAttribute?.MaterialType</p>
+    <p><strong>Local or Imported:</strong> @Model.ToolAttribute?.LocalOrImported</p>
+</div>
+
+<a href="@Url.Action("Index", "Tools")">Back to Tools List</a>

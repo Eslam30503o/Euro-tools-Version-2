@@ -1,0 +1,31 @@
+@model IEnumerable<WarehouseApp.Models.Item>
+
+    @{
+    ViewData["Title"] = "All Items";
+    }
+
+    <h1>All Items</h1>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Stock</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ItemCode</td>
+                <td>@item.ItemName</td>
+                <td>@item.Description</td>
+                <td>@item.Category?.CategoryName</td>
+                <td>@item.CurrentStock</td>
+            </tr>
+        }
+        </tbody>
+    </table>
